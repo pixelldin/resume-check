@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Scorer API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">RS</div>
+      ResumeScorerAPI
+    </div>
+    <div class="header-right">
+      <div class="api-key-wrap">
+        <span class="key-label">API KEY</span>
+        <code id="keyDisplay">sk-resume-dinesh-001</code>
+      </div>
+      <div class="status-pill"><span class="dot"></span>v1 live</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero-tag">POST /score-resume</p>
+      <h1>Score any resume<br/>against any job.</h1>
+      <p class="hero-sub">Paste a resume and job description. Get an AI score, strengths, gaps, and actionable tips - in seconds.</p>
+    </section>
+
+    <div class="two-col">
+      <!-- LEFT: Inputs -->
+      <div class="input-side">
+        <div class="field-block">
+          <label>Resume text</label>
+          <textarea id="resume" placeholder="Paste the full resume here..." rows="10"></textarea>
+        </div>
+        <div class="field-block">
+          <label>Job description</label>
+          <textarea id="jobDesc" placeholder="Paste the job description here..." rows="6"></textarea>
+        </div>
+        <button id="scoreBtn" onclick="scoreResume()">
+          <span id="btnText">Score Resume</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div id="errorMsg" class="error-msg" style="display:none"></div>
+
+        <!-- Postman reference -->
+        <div class="postman-box">
+          <p class="postman-title">Test this in Postman</p>
+          <pre>POST  /score-resume
+Header: x-api-key: sk-resume-dinesh-001
+Body (JSON):
+{
+  "resume": "...",
+  "job_description": "..."
+}</pre>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="result-side" id="resultSide">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">◎</div>
+          <p>Your score will appear here</p>
+        </div>
+
+        <div id="resultCard" style="display:none">
+          <!-- Score ring -->
+          <div class="score-header">
+            <div class="score-ring" id="scoreRing">
+              <svg viewBox="0 0 100 100" width="110" height="110">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--ring-track)" stroke-width="8"/>
+                <circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="var(--ring-color)" stroke-width="8"
+                  stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"
+                  transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1s ease"/>
+              </svg>
+              <div class="score-inner">
+                <span class="score-num" id="scoreNum">0</span>
+                <span class="score-label">/ 100</span>
+              </div>
+            </div>
+            <div class="score-meta">
+              <div class="grade-badge" id="gradeBadge">-</div>
+              <p class="summary-text" id="summaryText"></p>
+            </div>
+          </div>
+
+          <!-- Strengths -->
+          <div class="result-section">
+            <div class="result-section-title strengths-title">Strengths</div>
+            <ul id="strengthsList" class="result-list strengths-list"></ul>
+          </div>
+
+          <!-- Missing -->
+          <div class="result-section">
+            <div class="result-section-title missing-title">Missing / Gaps</div>
+            <ul id="missingList" class="result-list missing-list"></ul>
+          </div>
+
+          <!-- Tips -->
+          <div class="result-section">
+            <div class="result-section-title tips-title">Actionable Tips</div>
+            <ul id="tipsList" class="result-list tips-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
